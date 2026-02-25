@@ -669,8 +669,58 @@
       <button class="btn" onclick="goBack()">◀ Back to Memory Lane</button>
       <button class="btn" onclick="goNext()">Next Surprise ▶</button>
     </div>
+    <div class="audio-controls" bis_skin_checked="1">
+        <button id="play-pause"><i class="play-icon">▶️</i></button>
+        <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
+    </div>
+    <audio id="birthday-song" loop="">
+        <source src="remosong.mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
 
     <script>
+      // Play birthday song
+      const audio = document.getElementById('birthday-song');
+      const playPauseBtn = document.getElementById('play-pause');
+      const volumeControl = document.getElementById('volume');
+      let isPlaying = false;
+
+      // Set initial volume
+        audio.volume = volumeControl.value;
+
+      // Play audio when page loads but wait a bit
+      window.addEventListener('load', () => {
+          setTimeout(() => {
+              audio.play()
+                  .then(() => {
+                      isPlaying = true;
+                      playPauseBtn.innerHTML = '<i class="play-icon">⏸️</i>';
+                  })
+                  .catch(error => {
+                      console.log("Audio play failed due to autoplay restrictions:", error);
+                  });
+          }, 1000);
+      });
+
+      // Play/Pause button
+       playPauseBtn.addEventListener('click', () => {
+           if (isPlaying) {
+               audio.pause();
+               playPauseBtn.innerHTML = '<i class="play-icon">▶️</i>';
+           } else {
+               audio.play();
+               playPauseBtn.innerHTML = '<i class="play-icon">⏸️</i>';
+           }
+           isPlaying = !isPlaying;
+       });
+
+       // Volume control
+        volumeControl.addEventListener('input', () => {
+            audio.volume = volumeControl.value;
+        });
+
       // Global variables
       let candlesBlown = 0;
       const totalCandles = 5;
